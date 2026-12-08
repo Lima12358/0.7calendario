@@ -12,17 +12,19 @@
   // Coordenadas planificadas: 3 bandas visuales por página, con desplazamientos
   // distintos en cada fila. Las solapas pueden pasar delante del árbol porque
   // su acabado es translúcido y comparte la textura roja de las páginas.
+  // Posiciones diseñadas por página. Sin rotaciones: variedad mediante tamaño y orientación.
+  // Las solapas siguen el flujo visual del árbol, pero nunca cubren su estrella ni su núcleo luminoso.
   const leftPlacements = [
-    [7,12,-5],[43,18,3],[78,10,-2],
-    [22,34,4],[68,31,-4],[48,43,2],
-    [8,58,-3],[39,65,5],[79,57,-2],
-    [25,82,3],[61,78,-4],[84,88,2]
+    {x:7,y:15,w:10,h:9},{x:34,y:11,w:13,h:8},{x:76,y:17,w:10,h:9},
+    {x:10,y:38,w:12,h:8},{x:62,y:34,w:10,h:11},{x:82,y:43,w:13,h:8},
+    {x:5,y:64,w:11,h:10},{x:30,y:73,w:14,h:8},{x:73,y:68,w:11,h:9},
+    {x:14,y:88,w:13,h:8},{x:48,y:87,w:10,h:9},{x:82,y:87,w:12,h:9}
   ];
   const rightPlacements = [
-    [8,24,-3],[47,25,4],[82,31,-2],
-    [23,43,3],[69,47,-4],[43,57,2],
-    [7,66,-4],[51,69,3],[83,63,-2],
-    [24,86,2],[65,82,-3],[88,89,4]
+    {x:7,y:15,w:11,h:9},{x:34,y:12,w:13,h:8},{x:76,y:18,w:10,h:9},
+    {x:10,y:38,w:12,h:8},{x:63,y:35,w:10,h:11},{x:82,y:44,w:13,h:8},
+    {x:5,y:65,w:11,h:10},{x:30,y:74,w:14,h:8},{x:73,y:68,w:11,h:9},
+    {x:14,y:88,w:13,h:8},{x:48,y:87,w:10,h:9},{x:82,y:87,w:12,h:9}
   ];
   const specialDays = new Set([24,31]);
 
@@ -156,10 +158,12 @@
     for(let day=START_DAY;day<=END_DAY;day++){
       const local=day-START_DAY;
       const isLeft=local<12;
-      const [x,y,rot]=(isLeft?leftPlacements:rightPlacements)[isLeft?local:local-12];
+      const pos=(isLeft?leftPlacements:rightPlacements)[isLeft?local:local-12];
       const door=document.createElement("button");
       door.type="button";door.className="door"+(specialDays.has(day)?" special":"");
-      door.style.left=x+"%";door.style.top=y+"%";door.style.setProperty("--rot",rot+"deg");
+      door.style.left=pos.x+"%";door.style.top=pos.y+"%";
+      door.style.setProperty("--door-w",pos.w+"%");
+      door.style.setProperty("--door-h",pos.h+"%");
       door.setAttribute("aria-label",`Abrir casilla del día ${day}`);
       door.innerHTML=`<span class="hinge" aria-hidden="true"></span><span class="door-number">${day}</span><span class="door-corner" aria-hidden="true">✧</span>`;
       door.disabled=!todayAllowed(day);
@@ -186,8 +190,8 @@
         door.classList.remove("opened");
         door.classList.add("opened-state");
         door.setAttribute("aria-label",`Volver a ver el regalo del día ${day}`);
-        if(specialDays.has(day)) launchFireworks();
         showGift(day);
+        if(specialDays.has(day)) launchFireworks();
       },240);
     }
   }
@@ -210,26 +214,26 @@
     resize();
     const palette=["#ffd77a","#fff1cf","#e7ad55","#e76a55","#f7e7b1"];
     const particles=[]; let lastBurst=0; const started=performance.now();
-    const duration=12000;
+    const duration=15000;
     function burst(){
       const x=innerWidth*(.18+Math.random()*.64);
       const y=innerHeight*(.14+Math.random()*.38);
-      const count=24+Math.floor(Math.random()*13);
+      const count=13+Math.floor(Math.random()*9);
       const color=palette[Math.floor(Math.random()*palette.length)];
       for(let i=0;i<count;i++){
         const a=(Math.PI*2*i/count)+(Math.random()-.5)*.12;
-        const speed=1.15+Math.random()*2.15;
-        particles.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:55+Math.random()*28,max:83,size:.8+Math.random()*1.25,color});
+        const speed=.72+Math.random()*1.35;
+        particles.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:42+Math.random()*24,max:66,size:.65+Math.random()*.8,color});
       }
     }
     function frame(now){
       const elapsed=now-started;
       ctx.clearRect(0,0,innerWidth,innerHeight);
-      if(elapsed<duration && now-lastBurst>1050+Math.random()*500){burst();lastBurst=now;}
+      if(elapsed<duration && now-lastBurst>1450+Math.random()*650){burst();lastBurst=now;}
       for(let i=particles.length-1;i>=0;i--){
         const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.027;p.vx*=.992;p.vy*=.992;p.life--;
         const alpha=Math.max(0,p.life/p.max);
-        ctx.globalAlpha=alpha;ctx.fillStyle=p.color;ctx.shadowBlur=5;ctx.shadowColor=p.color;
+        ctx.globalAlpha=alpha;ctx.fillStyle=p.color;ctx.shadowBlur=2.5;ctx.shadowColor=p.color;
         ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
         if(p.life<=0)particles.splice(i,1);
       }
@@ -244,7 +248,7 @@
 
   function showGift(day){
     const data=(window.REGALOS&&window.REGALOS[day])||{title:"Una sorpresa",type:"text",text:"Tu regalo de hoy."};
-    const variant=specialDays.has(day)?0:((day*7+3)%4)+1;
+    const variant=specialDays.has(day)?0:(((day-8)%4)+1);
     card.className="parchment "+(specialDays.has(day)?"special-parchment":"variant-"+variant);
     if(specialDays.has(day)){
       card.style.background="linear-gradient(135deg,#fff0b0,#d7a64e 28%,#fff4c8 48%,#bd842d 72%,#fff0b0)";
