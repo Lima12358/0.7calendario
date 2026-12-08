@@ -567,99 +567,93 @@ button{font:inherit}
  .door{min-width:25px;min-height:27px;}
 }
 
-
-/* ===== COMPOSICIÓN DEFINITIVA: SOLAPAS, PERGAMINOS Y CAPAS ===== */
+/* Correcciones consolidadas: tamaños, capas y adaptación móvil. */
 .door{
   box-sizing:border-box!important;
-  width:var(--door-w)!important;height:var(--door-h)!important;
-  min-width:0!important;min-height:0!important;
-  max-width:82px!important;max-height:72px!important;
+  width:max(var(--door-w),40px)!important;
+  height:max(var(--door-h),44px)!important;
+  min-width:40px!important;min-height:44px!important;
+  max-width:92px!important;max-height:82px!important;
   transform:none!important;rotate:none!important;
-  border-radius:4px 3px 5px 4px!important;
-  border:1px solid rgba(64,0,5,.38)!important;
+  border-radius:5px 4px 6px 4px!important;
+  border:1px solid rgba(255,220,174,.36)!important;
   background:
-    linear-gradient(135deg,rgba(255,230,190,.17),transparent 34%),
-    repeating-linear-gradient(0deg,rgba(255,236,205,.025) 0 1px,transparent 1px 5px),
-    linear-gradient(145deg,rgba(164,18,25,.78),rgba(92,5,12,.76))!important;
-  box-shadow:inset 1px 1px 2px rgba(255,236,205,.19),inset -3px -4px 7px rgba(34,0,0,.27),0 3px 7px rgba(22,0,0,.23)!important;
-  backdrop-filter:none!important;
-  transition:filter .2s,box-shadow .2s,background .2s!important;
+    linear-gradient(135deg,rgba(255,230,190,.18),transparent 36%),
+    repeating-linear-gradient(0deg,rgba(255,236,205,.035) 0 1px,transparent 1px 5px),
+    linear-gradient(145deg,rgba(169,23,31,.78),rgba(91,5,12,.82))!important;
+  box-shadow:inset 1px 1px 3px rgba(255,236,205,.2),inset -3px -4px 8px rgba(34,0,0,.3),0 4px 9px rgba(22,0,0,.28)!important;
 }
-.door:before{inset:3px!important;border:1px solid rgba(255,223,183,.16)!important;border-radius:2px!important;}
-.door:after{right:5px!important;top:5px!important;width:4px!important;height:4px!important;opacity:.7!important;}
-.door-number{font-size:clamp(15px,3.8vw,22px)!important;color:#fff3dc!important;text-shadow:0 1px 3px rgba(35,0,0,.72),0 0 8px rgba(255,214,150,.24)!important;}
-.door-corner{font-size:10px!important;color:rgba(255,224,170,.65)!important;}
-.door.special{width:var(--door-w)!important;height:var(--door-h)!important;max-width:86px!important;max-height:76px!important;border:1px solid #f8dc9c!important;background:linear-gradient(140deg,#d5a34c,#87501e 38%,#e4bb69 68%,#8d551f)!important;box-shadow:inset 0 0 0 2px rgba(255,242,195,.3),0 0 13px rgba(255,205,106,.38),0 4px 9px rgba(25,0,0,.32)!important;}
-.door.tearing{animation:door-press-final .42s ease!important;}
-@keyframes door-press-final{50%{transform:translateY(3px) scale(.96)}}
-.door.opened{animation:paper-tear-final .7s forwards!important;}
-@keyframes paper-tear-final{to{transform:translate(8px,-10px) scale(.28);opacity:0;filter:brightness(1.7)}}
+.door-number{font-size:clamp(16px,3.8vw,23px)!important;color:#fff4df!important;text-shadow:0 1px 3px rgba(35,0,0,.78),0 0 9px rgba(255,214,150,.3)!important;}
+.door.special{max-width:96px!important;max-height:86px!important;border:1px solid #f8dc9c!important;background:linear-gradient(140deg,#d5a34c,#87501e 38%,#e4bb69 68%,#8d551f)!important;box-shadow:inset 0 0 0 2px rgba(255,242,195,.3),0 0 15px rgba(255,205,106,.4),0 4px 9px rgba(25,0,0,.32)!important;}
+.door.opened-state{opacity:.2!important;}
 
-/* El calendario permanece detrás de las ilustraciones; ninguna casilla invade títulos ni personajes. */
-.doors-layer{z-index:6!important;}
-.page-left .tree-area{z-index:2!important;}
-.page-left .doors-layer{z-index:6!important;}
-.page-right .merry-message,.page-right .santa-route,.page-right .elves{z-index:5!important;}
-.page-right .doors-layer{z-index:6!important;}
-
-/* Pergamino 1: hoja antigua horizontal con dos cilindros de papel enrollado. */
-.parchment.variant-1{width:min(92vw,650px)!important;border-radius:8px 13px 9px 12px!important;clip-path:none!important;background:linear-gradient(135deg,#fff9e8,#e7d2a9 48%,#fff6df 72%,#c8a875)!important;}
-.parchment.variant-1 .parchment-underlay span:first-child,.parchment.variant-1 .parchment-underlay span:nth-child(2){left:12px;right:12px;height:18px;background:linear-gradient(180deg,#f8edcf,#b99156 40%,#fff3d3 70%,#b58b50);border-radius:50%;box-shadow:0 4px 7px rgba(67,36,12,.34);}
-.parchment.variant-1 .parchment-underlay span:first-child{top:-7px;}
-.parchment.variant-1 .parchment-underlay span:nth-child(2){bottom:-7px;}
-.parchment.variant-1 .parchment-inner{border:1px solid #b78a49!important;background:radial-gradient(ellipse at center,#fff9e8,#f1e2c3 85%)!important;}
-.parchment.variant-1 .parchment-inner:before{content:"❧   ✦   ❧";color:#a8732d;font-size:25px;letter-spacing:13px;}
-
-/* Pergamino 2: carta vertical, cinta verde y sello de cera. */
-.parchment.variant-2{width:min(82vw,460px)!important;border-radius:10px 10px 20px 20px!important;background:linear-gradient(135deg,#fffdf0,#e6e1c9 45%,#fff9e9)!important;box-shadow:0 25px 65px rgba(0,0,0,.62),inset 0 0 0 3px #f5f0dc,inset 0 0 0 7px #47764e!important;}
-.parchment.variant-2 .parchment-inner{border-left:5px double #47764e!important;border-right:5px double #47764e!important;background:repeating-linear-gradient(90deg,rgba(40,100,64,.025) 0 2px,transparent 2px 8px)!important;}
-.parchment.variant-2 .parchment-inner:before{content:"❦   ✧   ❦";color:#47764e;font-size:26px;}
-.parchment.variant-2 .wax-seal{display:block!important;position:absolute;top:34px;left:50%;transform:translateX(-50%);z-index:3;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#f5a69a,#a91c25 55%,#650d17);border:3px ridge #e6b56d;color:#ffe7b1;box-shadow:0 4px 8px rgba(50,0,0,.28);}
-.parchment.variant-2 .gift-day{margin-top:52px;}
-
-/* Pergamino 3: marco dorado de filigrana y relieve metálico. */
-.parchment.variant-3{border-radius:7px!important;background:linear-gradient(135deg,#fff2bd,#c28a32 18%,#fff5cf 35%,#a66b25 70%,#f5df9e)!important;box-shadow:0 26px 70px rgba(0,0,0,.66),inset 0 0 0 3px #fff1b7,inset 0 0 0 8px #a96f25,inset 0 0 0 11px #f8df9d,inset 0 0 32px rgba(104,59,13,.4)!important;}
-.parchment.variant-3 .parchment-inner{border:2px solid #a87930!important;outline:1px solid #fff1bd!important;outline-offset:-15px!important;background:radial-gradient(ellipse at center,#fff8df,#f0dba9 90%)!important;}
-.parchment.variant-3 .parchment-inner:before{content:"✦  ❧  ✦  ❧  ✦";color:#805019;font-size:25px;letter-spacing:9px;}
-.parchment.variant-3 .parchment-inner:after{inset:17px!important;border:2px solid rgba(155,99,28,.52)!important;outline:1px solid rgba(255,248,204,.8);outline-offset:4px;}
-
-/* Pergamino 4: cartel claro con guirnalda superior y esquinas plateadas. */
-.parchment.variant-4{border-radius:16px 16px 7px 7px!important;background:linear-gradient(145deg,#fffefa,#e8e9e4 45%,#fffdf8)!important;box-shadow:0 25px 65px rgba(0,0,0,.62),inset 0 0 0 3px #fff,inset 0 0 0 7px #aeb8b7,inset 0 0 0 10px #fff!important;}
-.parchment.variant-4 .parchment-inner{border:1px solid #9ba9a9!important;background:radial-gradient(ellipse at center,#fffefa,#f0eee7 90%)!important;}
-.parchment.variant-4 .parchment-inner:before{content:"✧  ❄  ✧  ❄  ✧";color:#718a99;letter-spacing:11px;}
-.parchment.variant-4 .parchment-inner:after{inset:16px!important;border:1px solid rgba(112,132,145,.48)!important;border-radius:8px!important;}
-
-/* Moño nuevo: cinta satinada con bucles acolchados, pliegues, nudo y dos colas visibles. */
-.gift-bow{width:142px!important;height:76px!important;bottom:5px!important;filter:drop-shadow(0 7px 5px rgba(55,22,12,.35))!important;}
-.gift-bow i{top:2px!important;width:61px!important;height:43px!important;border:1px solid rgba(255,255,255,.5)!important;border-radius:78% 24% 72% 28%!important;box-shadow:inset 5px 4px 8px rgba(255,255,255,.78),inset -6px -6px 9px rgba(25,0,0,.28),0 4px 7px rgba(45,15,0,.28)!important;}
-.gift-bow i:first-child{left:4px!important;transform:rotate(24deg) skewY(8deg)!important;}
-.gift-bow i:nth-child(2){right:4px!important;transform:scaleX(-1) rotate(24deg) skewY(8deg)!important;}
-.gift-bow i:after{content:"";position:absolute;left:13px;right:10px;top:8px;height:20px;border-top:3px solid rgba(255,255,255,.66);border-radius:50%;transform:rotate(-16deg);}
-.gift-bow b{left:58px!important;top:18px!important;width:26px!important;height:24px!important;border-radius:8px!important;background:linear-gradient(135deg,#fff6d6,#b77b32 45%,#6e421c)!important;box-shadow:inset 2px 2px 5px rgba(255,255,255,.75),0 3px 5px rgba(50,20,0,.36)!important;}
-.gift-bow:before,.gift-bow:after{top:37px!important;width:27px!important;height:38px!important;border-radius:2px 2px 5px 5px;clip-path:polygon(0 0,100% 0,88% 100%,50% 82%,12% 100%)!important;filter:drop-shadow(0 3px 3px rgba(50,0,0,.32));}
-.gift-bow:before{left:40px!important;transform:rotate(12deg)!important;}
-.gift-bow:after{right:39px!important;left:auto!important;transform:scaleX(-1) rotate(12deg)!important;}
+/* Los pergaminos quedan centrados en el área visible y con desplazamiento propio. */
+.modal{position:fixed!important;inset:0!important;z-index:100!important;display:grid!important;place-items:center!important;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))!important;overflow-y:auto!important;overscroll-behavior:contain!important;box-sizing:border-box!important;}
+.modal.hidden{display:none!important;}
+.modal-backdrop{position:absolute!important;inset:0!important;z-index:0!important;}
+#fireworks-canvas{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;z-index:1!important;pointer-events:none!important;opacity:0;}
+#fireworks-canvas.active{opacity:1!important;}
+.parchment{position:relative!important;z-index:2!important;box-sizing:border-box!important;width:min(92vw,640px)!important;min-height:0!important;max-height:calc(100dvh - 28px)!important;height:auto!important;overflow-y:auto!important;overflow-x:hidden!important;margin:auto!important;padding:14px!important;}
+.parchment-inner{box-sizing:border-box!important;min-height:clamp(300px,48vh,440px)!important;padding:48px 28px 86px!important;}
+.parchment.variant-1{width:min(92vw,640px)!important;}
+.parchment.variant-2{width:min(84vw,460px)!important;}
+.parchment.variant-2 .parchment-inner{min-height:clamp(340px,55vh,470px)!important;}
+.parchment.variant-3{width:min(88vw,590px)!important;}
+.parchment.variant-4{width:min(90vw,620px)!important;}
+.parchment.special-parchment{width:min(94vw,660px)!important;}
+.gift-bow{width:150px!important;height:82px!important;bottom:4px!important;filter:drop-shadow(0 7px 6px rgba(55,22,12,.4))!important;}
+.gift-bow i{top:2px!important;width:64px!important;height:45px!important;border:1px solid rgba(255,255,255,.55)!important;border-radius:78% 24% 72% 28%!important;box-shadow:inset 5px 4px 9px rgba(255,255,255,.78),inset -6px -6px 10px rgba(25,0,0,.3),0 4px 8px rgba(45,15,0,.3)!important;}
+.gift-bow i:first-child{left:5px!important;transform:rotate(24deg) skewY(8deg)!important;}
+.gift-bow i:nth-child(2){right:5px!important;transform:scaleX(-1) rotate(24deg) skewY(8deg)!important;}
+.gift-bow i:after{content:"";position:absolute;left:13px;right:10px;top:8px;height:21px;border-top:3px solid rgba(255,255,255,.7);border-radius:50%;transform:rotate(-16deg);}
+.gift-bow b{left:62px!important;top:19px!important;width:27px!important;height:25px!important;border-radius:8px!important;background:linear-gradient(135deg,#fff6d6,#b77b32 45%,#6e421c)!important;box-shadow:inset 2px 2px 5px rgba(255,255,255,.75),0 3px 5px rgba(50,20,0,.36)!important;}
+.gift-bow:before,.gift-bow:after{top:39px!important;width:29px!important;height:40px!important;border-radius:2px 2px 5px 5px!important;clip-path:polygon(0 0,100% 0,88% 100%,50% 82%,12% 100%)!important;filter:drop-shadow(0 3px 3px rgba(50,0,0,.32));}
+.gift-bow:before{left:42px!important;transform:rotate(12deg)!important;}
+.gift-bow:after{right:42px!important;left:auto!important;transform:scaleX(-1) rotate(12deg)!important;}
 .parchment.variant-2 .gift-bow:before,.parchment.variant-2 .gift-bow:after{background:linear-gradient(90deg,#0b4932,#4a9a6e 45%,#d7f0d7 56%,#17613f)!important;}
 .parchment.variant-3 .gift-bow:before,.parchment.variant-3 .gift-bow:after{background:linear-gradient(90deg,#95601e,#f0ca70 45%,#fff2bb 56%,#a66c25)!important;}
 .parchment.variant-4 .gift-bow:before,.parchment.variant-4 .gift-bow:after{background:linear-gradient(90deg,#647d8d,#dce7eb 45%,#fff 56%,#718796)!important;}
 .parchment.special-parchment .gift-bow i{background:linear-gradient(135deg,#fff6d6,#e0b34f 42%,#94601e 75%,#fff0bd)!important;}
-
-/* El pergamino queda centrado dentro del área visible real del teléfono. */
-.modal{position:fixed!important;inset:0!important;z-index:100!important;display:grid!important;place-items:center!important;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))!important;overflow-y:auto!important;overscroll-behavior:contain;box-sizing:border-box!important;}
-.modal.hidden{display:none!important;}
-.modal-backdrop{position:fixed!important;inset:0!important;z-index:0!important;}
-#fireworks-canvas{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;z-index:1!important;pointer-events:none!important;opacity:0;}
-#fireworks-canvas.active{opacity:1!important;}
-.parchment{position:relative!important;z-index:2!important;box-sizing:border-box!important;width:min(90vw,610px)!important;min-height:0!important;max-height:calc(100dvh - 24px)!important;height:auto!important;overflow-y:auto!important;overflow-x:hidden!important;margin:auto!important;padding:14px!important;}
-.parchment-inner{box-sizing:border-box!important;min-height:clamp(290px,48vh,430px)!important;padding:48px 28px 82px!important;}
-.parchment.variant-2{width:min(82vw,450px)!important;}
-.parchment.special-parchment{width:min(92vw,650px)!important;}
 @media(max-width:700px){
- .door-number{font-size:clamp(13px,4vw,18px)!important;}
- .parchment{width:min(92vw,540px)!important;max-height:calc(100dvh - 20px)!important;padding:9px!important;}
- .parchment-inner{min-height:clamp(270px,44vh,390px)!important;padding:44px 17px 78px!important;}
- .parchment.variant-2{width:min(86vw,430px)!important;}
- .parchment.variant-2 .parchment-inner{min-height:clamp(330px,55vh,450px)!important;}
- .gift-bow{transform:translateX(-50%) scale(.88)!important;transform-origin:bottom center!important;}
+  .door{width:max(var(--door-w),38px)!important;height:max(var(--door-h),42px)!important;min-width:38px!important;min-height:42px!important;max-width:56px!important;max-height:58px!important;}
+  .door-number{font-size:clamp(14px,4vw,19px)!important;}
+  .parchment{width:min(94vw,540px)!important;max-height:calc(100dvh - 24px)!important;padding:9px!important;}
+  .parchment-inner{min-height:clamp(285px,44vh,390px)!important;padding:46px 17px 82px!important;}
+  .parchment.variant-2{width:min(88vw,430px)!important;}
+  .parchment.variant-2 .parchment-inner{min-height:clamp(330px,52vh,440px)!important;}
+  .gift-bow{transform:translateX(-50%) scale(.88)!important;transform-origin:bottom center!important;}
 }
-@media(max-height:520px){.parchment-inner{min-height:250px!important;padding-top:38px!important;padding-bottom:72px!important}.parchment{max-height:calc(100dvh - 12px)!important}}
+@media(max-height:520px){.parchment-inner{min-height:250px!important;padding-top:38px!important;padding-bottom:72px!important}.parchment{max-height:calc(100dvh - 14px)!important}}
+
+
+/* PERGAMINOS: fondos extraídos directamente de la referencia enviada por la usuaria. */
+.parchment{
+  width:min(92vw,690px)!important;min-height:0!important;
+  max-height:calc(100dvh - 24px)!important;padding:clamp(18px,4vw,34px)!important;
+  border:0!important;border-radius:10px!important;background-color:#f4e8cf!important;
+  background-repeat:no-repeat!important;background-position:center!important;background-size:100% 100%!important;
+  box-shadow:0 22px 70px rgba(0,0,0,.62)!important;overflow:auto!important;
+}
+.parchment.variant-1{background-image:url('pergamino-marco-rojo.webp')!important;width:min(92vw,650px)!important;aspect-ratio:2 / 2.45;}
+.parchment.variant-2{background-image:url('pergamino-esferas-dorado.webp')!important;width:min(94vw,690px)!important;aspect-ratio:1.12 / 1;}
+.parchment.variant-3{background-image:url('pergamino-rollo-pino.webp')!important;width:min(88vw,570px)!important;aspect-ratio:.76 / 1;}
+.parchment.variant-4{background-image:url('pergamino-cartel-campana.webp')!important;width:min(92vw,650px)!important;aspect-ratio:1.48 / 1;}
+.parchment.special-parchment{background-image:url('pergamino-rollo-horizontal.webp')!important;width:min(94vw,700px)!important;aspect-ratio:1.42 / 1;}
+.parchment-inner{min-height:0!important;height:100%!important;padding:clamp(54px,10vw,100px) clamp(24px,8vw,70px) clamp(48px,9vw,85px)!important;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;}
+.parchment-inner:before,.parchment-inner:after,.parchment-corner,.parchment-underlay,.wax-seal,.shooting-star,.gift-bow{display:none!important;}
+.parchment h2{font-size:clamp(1.7rem,5vw,3rem)!important;line-height:1.08!important;}
+.gift-day,.gift-content{max-width:100%!important;}
+.gift-content{font-size:clamp(1rem,3.5vw,1.45rem)!important;line-height:1.35!important;}
+@media(max-width:700px){
+ .parchment{max-height:calc(100dvh - 18px)!important;}
+ .parchment-inner{padding:clamp(48px,13vw,78px) 9% clamp(42px,11vw,68px)!important;}
+ .parchment.variant-1{aspect-ratio:.78 / 1;}
+ .parchment.variant-2{aspect-ratio:.95 / 1;}
+ .parchment.variant-3{aspect-ratio:.72 / 1;}
+ .parchment.variant-4{aspect-ratio:1.12 / 1;}
+ .parchment.special-parchment{aspect-ratio:1.1 / 1;}
+}
+.door{min-width:0!important;min-height:0!important;transform:none!important;}
+@keyframes door-press{50%{transform:translateY(3px) scale(.96)}}
+@keyframes paper-tear{to{transform:translate(10px,-8px) scale(.25);opacity:0;filter:brightness(1.8)}}
+#fireworks-canvas{z-index:101!important;}

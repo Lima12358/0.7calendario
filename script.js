@@ -15,17 +15,18 @@
   // Posiciones diseñadas por página. Sin rotaciones: variedad mediante tamaño y orientación.
   // Las solapas siguen el flujo visual del árbol, pero nunca cubren su estrella ni su núcleo luminoso.
   const leftPlacements = [
-    {x:2,y:5,w:15,h:8.5},{x:83,y:5,w:15,h:8.5},
-    {x:2,y:21,w:13.5,h:10.5},{x:84,y:21,w:13.5,h:10.5},
-    {x:2,y:37,w:16,h:7.5},{x:82,y:37,w:16,h:7.5},
-    {x:2,y:53,w:13.5,h:10.5},{x:84,y:53,w:13.5,h:10.5},
-    {x:2,y:69,w:16,h:7.5},{x:82,y:69,w:16,h:7.5},
-    {x:2,y:85,w:14.5,h:9},{x:83,y:85,w:14.5,h:9}
+    {x:3,y:4,w:15,h:9},{x:73,y:7,w:19,h:10},
+    {x:9,y:20,w:17,h:10},{x:79,y:27,w:14,h:9},
+    {x:1,y:39,w:20,h:11},{x:72,y:43,w:18,h:10},
+    {x:12,y:58,w:15,h:9},{x:81,y:62,w:16,h:10},
+    {x:2,y:75,w:18,h:10},{x:68,y:78,w:21,h:11},
+    {x:18,y:88,w:17,h:8},{x:78,y:89,w:16,h:8}
   ];
   const rightPlacements = [
-    {x:2,y:29,w:17,h:8.5},{x:26,y:29,w:16,h:9.5},{x:51,y:29,w:17,h:8.5},{x:75,y:29,w:16,h:9.5},
-    {x:2,y:46,w:16,h:9.5},{x:26,y:46,w:17,h:8.5},{x:51,y:46,w:16,h:9.5},{x:75,y:46,w:17,h:8.5},
-    {x:2,y:63,w:17,h:8.5},{x:26,y:63,w:16,h:9.5},{x:51,y:63,w:17,h:8.5},{x:75,y:63,w:16,h:9.5}
+    {x:4,y:25,w:20,h:10},{x:38,y:27,w:23,h:9},{x:75,y:26,w:18,h:10},
+    {x:15,y:40,w:18,h:10},{x:61,y:42,w:22,h:9},{x:3,y:55,w:21,h:10},
+    {x:39,y:57,w:17,h:9},{x:75,y:56,w:19,h:10},{x:19,y:70,w:22,h:10},
+    {x:56,y:71,w:19,h:9},{x:4,y:83,w:18,h:9},{x:76,y:84,w:19,h:9}
   ];
   const specialDays = new Set([24,31]);
 
@@ -165,6 +166,7 @@
       door.style.left=pos.x+"%";door.style.top=pos.y+"%";
       door.style.setProperty("--door-w",pos.w+"%");
       door.style.setProperty("--door-h",pos.h+"%");
+      door.style.width=pos.w+"%";door.style.height=pos.h+"%";
       door.setAttribute("aria-label",`Abrir casilla del día ${day}`);
       door.innerHTML=`<span class="hinge" aria-hidden="true"></span><span class="door-number">${day}</span><span class="door-corner" aria-hidden="true">✧</span>`;
       door.disabled=!todayAllowed(day);
@@ -192,7 +194,7 @@
         door.classList.add("opened-state");
         door.setAttribute("aria-label",`Volver a ver el regalo del día ${day}`);
         showGift(day);
-        if(specialDays.has(day)) requestAnimationFrame(()=>window.setTimeout(launchFireworks,180));
+        if(specialDays.has(day)) requestAnimationFrame(()=>requestAnimationFrame(()=>window.setTimeout(launchFireworks,120)));
       },240);
     }
   }
@@ -224,34 +226,34 @@
     const started=performance.now(),duration=20000;
     let lastLaunch=started-700;
     function burst(x,y,color){
-      const count=42+Math.floor(Math.random()*25);
+      const count=112+Math.floor(Math.random()*42);
       const rotation=Math.random()*Math.PI*2;
       for(let i=0;i<count;i++){
         const a=rotation+(Math.PI*2*i/count)+(Math.random()-.5)*.12;
-        const speed=1.7+Math.random()*2.7;
-        particles.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:62+Math.random()*32,max:94,size:1.25+Math.random()*1.15,color:Math.random()<.78?color:palette[Math.floor(Math.random()*palette.length)]});
+        const speed=3.4+Math.random()*4.2;
+        particles.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:78+Math.random()*38,max:116,size:2.0+Math.random()*1.7,color:Math.random()<.78?color:palette[Math.floor(Math.random()*palette.length)]});
       }
     }
     function launchRocket(){
       const side=Math.random()<.5?0:1;
       const x=side?window.innerWidth*(.72+Math.random()*.19):window.innerWidth*(.09+Math.random()*.19);
       const targetY=window.innerHeight*(.16+Math.random()*.26);
-      rockets.push({x,y:window.innerHeight+8,startY:window.innerHeight+8,targetY,vx:(Math.random()-.5)*.7,vy:-5.2-Math.random()*1.7,color:palette[Math.floor(Math.random()*palette.length)],trail:[]});
+      rockets.push({x,y:window.innerHeight+8,startY:window.innerHeight+8,targetY,vx:(Math.random()-.5)*.7,vy:-8.2-Math.random()*2.4,color:palette[Math.floor(Math.random()*palette.length)],trail:[]});
     }
     function frame(now){
       const elapsed=now-started,w=window.innerWidth,h=window.innerHeight;
       ctx.clearRect(0,0,w,h);
-      if(elapsed<duration && now-lastLaunch>850+Math.random()*380){launchRocket();lastLaunch=now;}
+      if(elapsed<duration && now-lastLaunch>300+Math.random()*180){launchRocket();lastLaunch=now;}
       for(let i=rockets.length-1;i>=0;i--){
         const r=rockets[i];r.trail.push({x:r.x,y:r.y});if(r.trail.length>8)r.trail.shift();
-        r.x+=r.vx;r.y+=r.vy;r.vy+=.035;
+        r.x+=r.vx;r.y+=r.vy;r.vy+=.055;
         ctx.beginPath();ctx.moveTo(r.trail[0].x,r.trail[0].y);for(const t of r.trail)ctx.lineTo(t.x,t.y);
         ctx.strokeStyle=r.color;ctx.lineWidth=2;ctx.shadowBlur=10;ctx.shadowColor=r.color;ctx.stroke();
         ctx.beginPath();ctx.arc(r.x,r.y,2.4,0,Math.PI*2);ctx.fillStyle="#fff6d8";ctx.fill();
         if(r.y<=r.targetY||r.vy>=-.5){burst(r.x,r.y,r.color);rockets.splice(i,1);}
       }
       for(let i=particles.length-1;i>=0;i--){
-        const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.992;p.vy*=.992;p.life--;
+        const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.065;p.vx*=.992;p.vy*=.992;p.life--;
         const alpha=Math.max(0,p.life/p.max);
         ctx.globalAlpha=alpha;ctx.fillStyle=p.color;ctx.shadowBlur=7;ctx.shadowColor=p.color;
         ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
@@ -261,7 +263,7 @@
       if(elapsed<duration||particles.length||rockets.length){requestAnimationFrame(frame);}
       else{ctx.clearRect(0,0,w,h);canvas.classList.remove("active");fireworksActive=false;}
     }
-    canvas.classList.add("active");
+    canvas.classList.add("active");canvas.style.opacity="1";
     window.addEventListener("resize",resize,{passive:true});
     requestAnimationFrame(frame);
     window.setTimeout(()=>window.removeEventListener("resize",resize),duration+7000);
@@ -269,7 +271,7 @@
 
   function showGift(day){
     const data=(window.REGALOS&&window.REGALOS[day])||{title:"Una sorpresa",type:"text",text:"Tu regalo de hoy."};
-    const variant=specialDays.has(day)?0:(((day-8)%4)+1);
+    const variant=specialDays.has(day)?5:(((day-8)%5)+1);
     card.className="parchment "+(specialDays.has(day)?"special-parchment":"variant-"+variant);
     if(specialDays.has(day)){
       card.style.background="linear-gradient(135deg,#fff0b0,#d7a64e 28%,#fff4c8 48%,#bd842d 72%,#fff0b0)";
