@@ -1,26 +1,28 @@
-CALENDARIO DE ADVIENTO 2026 — PAQUETE ACTUALIZADO
+CALENDARIO DE ADVIENTO 2026 — REVISIÓN DE DISEÑO
 
-ARCHIVOS
-- index.html: estructura de las escenas, libro y pergamino.
-- estilos.css: estilos, composición, puertas, pergaminos tridimensionales y efectos.
-- script.js: animaciones, 24 casillas, apertura y fuegos artificiales.
+ARCHIVOS (todos van en la raíz del repositorio)
+- index.html: estructura del regalo, libro y pergamino.
+- estilos.css: diseño visual, tamaños, capas, pergaminos y animaciones.
+- script.js: casillas, apertura, árbol, música y fuegos artificiales.
 - regalos.js: contenido editable de los días 8 al 31.
-- arbol-referencia.webp: referencia visual proporcionada.
+- arbol-referencia.webp: referencia visual del árbol rojo y dorado.
 
 CAMBIOS DE ESTA REVISIÓN
-1. Se conserva sin modificaciones el generador del árbol y su animación (dos espirales, luces, destellos y estrella (sin cambios en esta revisión)).
-2. Se reorganizan las 24 casillas: 12 por página, en posiciones escalonadas y planificadas por toda la superficie de ambas páginas; pueden cruzarse visualmente con el árbol porque son translúcidas y de bajo contraste. Las posiciones son explícitas, no aleatorias. Las casillas mantienen pequeñas variaciones de altura y giro.
-3. Los pergaminos ahora tienen capas de papel, sombra de canto, relieve, esquinas ornamentales, sello de cera, cinta y moño con volumen. Se mantienen cuatro variantes normales con siluetas y paletas diferenciadas (rojo, verde, dorado y plata) y una variante especial para los días 24 y 31.
-4. Al completar la apertura de la casilla 24 o 31, se inicia un espectáculo de fuegos artificiales de aproximadamente 15 segundos. Al volver a abrir el regalo ya abierto, no vuelve a dispararse el espectáculo.
+1. Se conserva intacto el bloque JavaScript que genera y anima el árbol (espirales, luces, destellos y estrella).
+2. Se reorganizan las 24 casillas: tamaños y proporciones variadas, sin inclinación. En la página del árbol se mantienen en los márgenes laterales para no taparlo; en la página derecha quedan debajo del título y fuera de la zona de los duendes.
+3. Se rediseñan los cuatro estilos de pergamino: rollo horizontal, carta vertical con sello, marco ornamental dorado y cartel claro con detalles plateados.
+4. Se reemplaza el moño anterior por un lazo satinado con bucles acolchados, pliegues, nudo central y dos colas.
+5. Se fuerza el centrado del pergamino dentro del alto visible del teléfono, con desplazamiento interno si el contenido es largo.
+6. Los fuegos artificiales de los días 24 y 31 duran 20 segundos, con cohetes ascendentes, explosiones mayores y partículas más visibles. Se inician después de mostrar el pergamino.
 
 PARA SUBIRLO
-Subí estos archivos a la raíz de un repositorio NUEVO, manteniendo los nombres exactos. No hace falta crear carpetas.
+Subí los seis archivos a la raíz del repositorio NUEVO calendario-adviento-2026. Reemplazá los archivos anteriores con estos, manteniendo exactamente los nombres. No hace falta crear carpetas. Conservá el repositorio calendario-joshi sin cambios.
 
 PARA EDITAR LOS REGALOS
-Abrí regalos.js y cambiá el título, tipo y contenido del día correspondiente. Los tipos disponibles en esta versión son text, image, video, audio y link.
+Editá regalos.js. Cada día admite texto, imagen, video, audio o enlace. Los archivos multimedia que agregues deben subirse también al repositorio y sus rutas deben coincidir con src.
 
 MODO DE PRUEBA
-En script.js, TEST_MODE está en true para permitir probar todos los días. Antes de compartir el calendario, cambiá TEST_MODE a false.
+TEST_MODE permanece en true para permitir probar todos los días. Antes de compartir el calendario, cambialo a false en script.js.
 
-NOTAS DE VERIFICACIÓN
-Se comprobó la sintaxis JavaScript, el parseo del HTML y que todos los IDs usados por JavaScript existan en index.html. La rutina del árbol se mantuvo intacta. No se pudo realizar una prueba interactiva completa en un navegador móvil; conviene revisar el resultado en GitHub Pages antes de compartirlo.
+VERIFICACIÓN
+Se revisó la sintaxis JavaScript, la estructura HTML, los selectores/IDs usados por JavaScript y la presencia de los seis archivos en el ZIP. No se modificó el generador ni el ciclo de animación del árbol. La visualización debe comprobarse en GitHub Pages desde el teléfono; esta revisión no equivale a una prueba real en el navegador del dispositivo.
